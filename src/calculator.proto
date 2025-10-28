@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+service Calculator { // Service tanımlanması gerekiyor. Sanırım bir dosyada sadece bir service olabilir.
+  rpc ExecutePlan (Plan) returns (Result);
+}
+
+message Operation {
+  string op = 1;        // "sum", "minus", "times"
+  double args = 2; //repeated args bir liste bir array demek oluyor. = 2 gibi ifadeler ise etitek sırası. Fonksiyon çağırılırken ikinci sıraya yaz bunu demek.
+}
+
+message Plan {
+  int32 number = 1;
+  repeated Operation operations = 2;
+}
+
+message Result {
+  double value = 1;
+}
